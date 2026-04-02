@@ -1,0 +1,238 @@
+import 'package:flutter/material.dart';
+
+import '../models/turf_detail.dart';
+
+const turfDetailsMockData = <String, TurfDetail>{
+  '1': TurfDetail(
+    id: '1',
+    name: 'Green Valley Sports Arena',
+    location: 'Koramangala, Bangalore',
+    category: 'Football',
+    rating: 4.8,
+    reviewCount: 124,
+    pricePerHour: 1200,
+    peakPricePerHour: 1500,
+    distance: '2.1 km away',
+    available: true,
+    phoneNumber: '+91 98765 43210',
+    description:
+        'A premium football venue with tournament-grade turf, strong lighting, and a smooth booking experience for casual games and competitive sessions.',
+    openHours: 'Open daily · 6:00 AM to 11:00 PM',
+    imageUrl:
+        'https://images.unsplash.com/photo-1759210720456-c9814f721479?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    accentColor: Color(0xFF1F8A4C),
+    amenities: [
+      TurfAmenity(label: 'Flood Lights', icon: Icons.flash_on_rounded),
+      TurfAmenity(label: 'Drinking Water', icon: Icons.water_drop_rounded),
+      TurfAmenity(label: 'Parking', icon: Icons.local_parking_rounded),
+      TurfAmenity(label: 'Changing Room', icon: Icons.groups_rounded),
+    ],
+    highlights: ['7v7 Friendly', 'Weekend League', 'Instant Confirm'],
+    availableSlots: [
+      TurfSlot(time: '6:00 AM - 7:00 AM', available: true),
+      TurfSlot(time: '7:00 AM - 8:00 AM', available: false),
+      TurfSlot(time: '8:00 AM - 9:00 AM', available: true),
+      TurfSlot(time: '6:00 PM - 7:00 PM', available: true),
+      TurfSlot(time: '7:00 PM - 8:00 PM', available: false),
+      TurfSlot(time: '8:00 PM - 9:00 PM', available: true),
+    ],
+    reviews: [
+      TurfReview(
+        name: 'Rahul Sharma',
+        rating: 5,
+        comment: 'Excellent turf with great facilities. Well maintained!',
+        dateLabel: '2 days ago',
+      ),
+      TurfReview(
+        name: 'Priya Kumar',
+        rating: 4,
+        comment: 'Smooth booking and the ground quality felt superb.',
+        dateLabel: '1 week ago',
+      ),
+    ],
+  ),
+  '2': TurfDetail(
+    id: '2',
+    name: 'Victory Sports Complex',
+    location: 'Indiranagar, Bangalore',
+    category: 'Football',
+    rating: 4.6,
+    reviewCount: 88,
+    pricePerHour: 1000,
+    peakPricePerHour: 1300,
+    distance: '3.4 km away',
+    available: true,
+    phoneNumber: '+91 98765 12345',
+    description:
+        'A lively neighborhood football turf known for clean facilities, fast turnaround between matches, and a reliable evening crowd.',
+    openHours: 'Open daily · 6:00 AM to 10:30 PM',
+    imageUrl:
+        'https://images.unsplash.com/photo-1612607696387-f139f76bdd6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    accentColor: Color(0xFF1F8A4C),
+    amenities: [
+      TurfAmenity(label: 'Flood Lights', icon: Icons.flash_on_rounded),
+      TurfAmenity(label: 'Locker Space', icon: Icons.lock_outline_rounded),
+      TurfAmenity(label: 'Parking', icon: Icons.local_parking_rounded),
+      TurfAmenity(label: 'Washrooms', icon: Icons.clean_hands_outlined),
+    ],
+    highlights: ['Corporate Games', 'Quick Access', 'Prime Area'],
+    availableSlots: [
+      TurfSlot(time: '6:00 AM - 7:00 AM', available: true),
+      TurfSlot(time: '7:00 AM - 8:00 AM', available: true),
+      TurfSlot(time: '8:00 AM - 9:00 AM', available: false),
+      TurfSlot(time: '5:00 PM - 6:00 PM', available: true),
+    ],
+    reviews: [
+      TurfReview(
+        name: 'Vikram Nair',
+        rating: 5,
+        comment: 'Great atmosphere and easy parking. Perfect for weekdays.',
+        dateLabel: '4 days ago',
+      ),
+      TurfReview(
+        name: 'Ananya S',
+        rating: 4,
+        comment: 'Clean setup and the lights were excellent in the evening.',
+        dateLabel: '2 weeks ago',
+      ),
+    ],
+  ),
+  '3': TurfDetail(
+    id: '3',
+    name: 'Champions Cricket Academy',
+    location: 'Whitefield, Bangalore',
+    category: 'Cricket',
+    rating: 4.7,
+    reviewCount: 102,
+    pricePerHour: 1500,
+    peakPricePerHour: 1800,
+    distance: '5.0 km away',
+    available: false,
+    phoneNumber: '+91 99887 65432',
+    description:
+        'A cricket-focused venue with well-kept practice surfaces, training-friendly slots, and enough space for groups and academy-style sessions.',
+    openHours: 'Open daily · 5:30 AM to 10:00 PM',
+    imageUrl:
+        'https://images.unsplash.com/photo-1774600551660-1065d43c1587?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    accentColor: Color(0xFFF4B942),
+    amenities: [
+      TurfAmenity(label: 'Practice Nets', icon: Icons.sports_cricket_rounded),
+      TurfAmenity(label: 'Parking', icon: Icons.local_parking_rounded),
+      TurfAmenity(label: 'Refreshments', icon: Icons.local_cafe_outlined),
+      TurfAmenity(label: 'Changing Room', icon: Icons.groups_rounded),
+    ],
+    highlights: ['Academy Setup', 'Coach Friendly', 'Weekend Busy'],
+    availableSlots: [
+      TurfSlot(time: '6:00 AM - 7:00 AM', available: false),
+      TurfSlot(time: '7:00 AM - 8:00 AM', available: false),
+      TurfSlot(time: '8:00 AM - 9:00 AM', available: true),
+      TurfSlot(time: '5:00 PM - 6:00 PM', available: true),
+    ],
+    reviews: [
+      TurfReview(
+        name: 'Sandeep Rao',
+        rating: 5,
+        comment: 'Ideal for cricket practice and weekend competitive games.',
+        dateLabel: '3 days ago',
+      ),
+      TurfReview(
+        name: 'Karthik B',
+        rating: 4,
+        comment: 'Quality setup, though evening slots fill up quickly.',
+        dateLabel: '9 days ago',
+      ),
+    ],
+  ),
+  '4': TurfDetail(
+    id: '4',
+    name: 'Elite Badminton Center',
+    location: 'HSR Layout, Bangalore',
+    category: 'Badminton',
+    rating: 4.9,
+    reviewCount: 65,
+    pricePerHour: 800,
+    peakPricePerHour: 950,
+    distance: '1.6 km away',
+    available: true,
+    phoneNumber: '+91 90000 11122',
+    description:
+        'An indoor badminton center with bright courts, polished flooring, and a calm setup ideal for regular sessions and after-work games.',
+    openHours: 'Open daily · 6:00 AM to 10:00 PM',
+    imageUrl:
+        'https://images.unsplash.com/photo-1624024834874-2a1611305604?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    accentColor: Color(0xFF38BDF8),
+    amenities: [
+      TurfAmenity(label: 'Indoor Courts', icon: Icons.roofing_outlined),
+      TurfAmenity(label: 'Water', icon: Icons.water_drop_rounded),
+      TurfAmenity(label: 'Parking', icon: Icons.local_parking_rounded),
+      TurfAmenity(label: 'Seating', icon: Icons.event_seat_outlined),
+    ],
+    highlights: ['Indoor Play', 'Quick Sessions', 'Beginner Friendly'],
+    availableSlots: [
+      TurfSlot(time: '6:00 AM - 7:00 AM', available: true),
+      TurfSlot(time: '7:00 AM - 8:00 AM', available: true),
+      TurfSlot(time: '8:00 PM - 9:00 PM', available: true),
+      TurfSlot(time: '9:00 PM - 10:00 PM', available: false),
+    ],
+    reviews: [
+      TurfReview(
+        name: 'Megha P',
+        rating: 5,
+        comment: 'Clean courts and a very comfortable indoor setup.',
+        dateLabel: '5 days ago',
+      ),
+      TurfReview(
+        name: 'Harish',
+        rating: 5,
+        comment: 'Consistently my first choice for weekday badminton.',
+        dateLabel: '2 weeks ago',
+      ),
+    ],
+  ),
+  '5': TurfDetail(
+    id: '5',
+    name: 'Premier Sports Hub',
+    location: 'Marathahalli, Bangalore',
+    category: 'Football',
+    rating: 4.5,
+    reviewCount: 73,
+    pricePerHour: 1100,
+    peakPricePerHour: 1400,
+    distance: '4.8 km away',
+    available: true,
+    phoneNumber: '+91 97654 23456',
+    description:
+        'A multi-sport venue with dependable facilities, open layouts, and balanced pricing for casual evening groups and weekend fixtures.',
+    openHours: 'Open daily · 6:00 AM to 11:00 PM',
+    imageUrl:
+        'https://images.unsplash.com/photo-1758635957744-6ad5f3e2f7fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
+    accentColor: Color(0xFF1F8A4C),
+    amenities: [
+      TurfAmenity(label: 'Flood Lights', icon: Icons.flash_on_rounded),
+      TurfAmenity(label: 'Snacks', icon: Icons.fastfood_outlined),
+      TurfAmenity(label: 'Parking', icon: Icons.local_parking_rounded),
+      TurfAmenity(label: 'Changing Room', icon: Icons.groups_rounded),
+    ],
+    highlights: ['Multi-Sport', 'Group Friendly', 'Flexible Timing'],
+    availableSlots: [
+      TurfSlot(time: '6:00 AM - 7:00 AM', available: true),
+      TurfSlot(time: '7:00 PM - 8:00 PM', available: true),
+      TurfSlot(time: '8:00 PM - 9:00 PM', available: true),
+      TurfSlot(time: '9:00 PM - 10:00 PM', available: false),
+    ],
+    reviews: [
+      TurfReview(
+        name: 'Nitin Das',
+        rating: 4,
+        comment: 'Solid venue for larger groups and weekend plans.',
+        dateLabel: '1 week ago',
+      ),
+      TurfReview(
+        name: 'Sneha R',
+        rating: 5,
+        comment: 'Great value and the staff was very helpful.',
+        dateLabel: '3 weeks ago',
+      ),
+    ],
+  ),
+};
